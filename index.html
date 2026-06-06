@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mangá-play - Compre Mangás</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>mangastore</h1>
+            </div>
+            <nav>
+                <a href="#" onclick="scrollToLibrary()">Catálogo</a>
+                <a href="#" onclick="showRandomManga()">Surpreenda-me</a>
+                <a href="#" onclick="toggleCart()">🛒 Carrinho (<span id="cartCount">0</span>)</a>
+            </nav>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Buscar mangá (ex: One Piece)" onkeyup="filterMangas()">
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>COMPRE SEUS MANGA FAVORITOS</h2>
+            <p>Edições físicas e em documentos para downloads</p>
+            <button onclick="scrollToLibrary()" class="btn-primary">Explorar Catálogo</button>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="library" class="library">
+        <div class="container">
+            <h2 class="section-title">Catálogo de Mangás</h2>
+            
+            <div class="genre-filters">
+                <button class="genre-btn active" data-genre="all" onclick="filterByGenre(this)">Todos</button>
+                <button class="genre-btn" data-genre="Ação" onclick="filterByGenre(this)">Ação</button>
+                <button class="genre-btn" data-genre=" Artes Marciais" onclick="filterByGenre(this)">Artes Marciais</button>
+                <button class="genre-btn" data-genre="Fantasia" onclick="filterByGenre(this)">Fantasia</button>
+                <button class="genre-btn" data-genre="Shonen" onclick="filterByGenre(this)">Shonen</button>
+                <button class="genre-btn" data-genre="Isekai" onclick="filterByGenre(this)">Isekai</button>
+                <button class="genre-btn" data-genre="Terror" onclick="filterByGenre(this)">Terror</button>
+                <button class="genre-btn" data-genre="Comédia" onclick="filterByGenre(this)">Comédia</button>
+            </div>
+
+            <div id="mangaGrid" class="manga-grid"></div>
+        </div>
+    </section>
+
+    <!-- MODAL DETALHES -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="modalBody" class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- MODAL CARRINHO -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="toggleCart()">✕</button>
+            <h2>🛒 Seu Carrinho</h2>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-total">
+                <strong>Total: R$ <span id="cartTotal">0,00</span></strong>
+            </div>
+            <button onclick="finalizePurchase()" class="btn-primary" style="width:100%; margin-top:20px;">
+                Finalizar Compra
+            </button>
+        </div>
+    </div>
+
+    <!-- TELA DE CONTATO -->
+    <div id="contactScreen" class="modal">
+        <div class="modal-content contact-screen">
+            <button class="modal-close" onclick="closeContactScreen()">✕</button>
+            <h2>✅ Pedido Recebido!</h2>
+            <p>Para finalizar sua compra, entre em contato via WhatsApp:</p>
+            <a href="https://wa.me/556291273746" target="_blank" class="whatsapp-btn">
+                <i class="fab fa-whatsapp"></i> +55 (62) 9127-3746
+            </a>
+            <p style="margin-top: 20px; color: #ccc;">Envie a lista dos mangás do carrinho.</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; Mangá Store - Loja de Mangás 2026</p>
+            <p>Demo feita por Yan Kennedy</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

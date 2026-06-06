@@ -1,0 +1,123 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f0f0f;
+    color: #fff;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+header {
+    background: rgba(15,15,15,0.95);
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #222;
+}
+
+header .container { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+
+.logo h1 { color: #00ccff; font-size: 28px; font-weight: 900; }
+
+nav a { color: #ccc; margin: 0 15px; text-decoration: none; }
+nav a:hover { color: #00ccff; }
+
+.search-bar {
+    display: flex; align-items: center;
+    background: #222; padding: 8px 15px;
+    border-radius: 30px; width: 320px;
+}
+
+.search-bar input { background: none; border: none; color: white; outline: none; width: 100%; }
+
+/* Hero */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://img.freepik.com/fotos-gratis/ilustracao-de-personagem-de-anime-na-chuva_23-2151394706.jpg') center/cover;
+    display: flex; align-items: center; text-align: center;
+    margin-top: 70px;
+}
+
+.hero-content h2 { font-size: 4rem; margin-bottom: 15px; }
+.btn-primary {
+    background: #00ccff; color: black; padding: 15px 40px;
+    border: none; border-radius: 50px; font-size: 1.2rem; cursor: pointer;
+}
+
+/* Filtros e Grid */
+.genre-filters { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 30px 0; }
+
+.genre-btn {
+    padding: 10px 20px; background: #1f1f1f; border: none;
+    border-radius: 50px; cursor: pointer;
+}
+
+.genre-btn.active { background: #00ccff; color: black; }
+
+.manga-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.manga-card {
+    background: #1a1a1a; border-radius: 12px; overflow: hidden;
+    transition: 0.3s;
+}
+
+.manga-card:hover { transform: translateY(-10px); }
+
+.manga-card img { width: 100%; height: 320px; object-fit: cover; }
+
+.manga-info { padding: 15px; text-align: center; }
+
+.price { color: #00ccff; font-weight: bold; }
+
+/* Modais */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9); display: none; align-items: center;
+    justify-content: center; z-index: 2000;
+}
+
+.modal-content {
+    background: #111; width: 90%; max-width: 900px;
+    border-radius: 16px; position: relative; padding: 30px;
+    max-height: 90vh; overflow-y: auto;
+}
+
+.modal-close {
+    position: absolute; top: 15px; right: 25px;
+    font-size: 2rem; background: none; border: none;
+    color: #00ccff; cursor: pointer;
+}
+
+/* Carrinho */
+.cart-item {
+    display: flex; gap: 15px; background: #1f1f1f;
+    padding: 15px; border-radius: 10px; margin-bottom: 15px;
+}
+
+.cart-item-actions button {
+    background: #333; color: white; border: none;
+    width: 30px; height: 30px; border-radius: 5px; cursor: pointer;
+}
+
+.remove-btn { background: #ff4444 !important; }
+
+/* Contato */
+.whatsapp-btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: #25D366; color: white; padding: 18px 40px;
+    border-radius: 50px; text-decoration: none; font-size: 1.4rem;
+    margin: 20px 0;
+}
+
+.whatsapp-btn:hover { background: #20b557; transform: scale(1.05); }
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .hero-content h2 { font-size: 2.8rem; }
+}
